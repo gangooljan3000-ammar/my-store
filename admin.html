@@ -103,10 +103,11 @@ const $=s=>document.querySelector(s);
 let COUNTS={};
 let cfg=JSON.parse(localStorage.getItem('adm')||'{}'),data={store:{},apps:[]},editing=null;
 const b64=s=>btoa(unescape(encodeURIComponent(s))),unb64=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
+function shrink(f,max=800){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height));const c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.82).split(',')[1])};i.onerror=no;i.src=URL.createObjectURL(f)})}
 const f2b=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
 const api=(p,o={})=>fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${p}`+(o.method?'':`?ref=${cfg.branch}&_=${Date.now()}`),{...o,headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json'}});
 async function sha(p){const r=await api(p);return r.ok?(await r.json()).sha:null}
-async function put(p,content,msg){const s=await sha(p);const r=await api(p,{method:'PUT',body:JSON.stringify({message:msg,content,branch:cfg.branch,...(s&&{sha:s})})});if(!r.ok)throw new Error((await r.json()).message);}
+async function put(p,content,msg){const s=await sha(p);const r=await api(p,{method:'PUT',body:JSON.stringify({message:msg,content,branch:cfg.branch,...(s&&{sha:s})})});if(!r.ok){const m=(await r.json()).message;throw new Error(m==='Bad credentials'?'GitHub توکن را رد کرد (منقضی یا باطل شده). در «تنظیمات» توکن تازه بسازید و دوباره وارد کنید.':m)}}
 async function del(p){const s=await sha(p);if(s)await api(p,{method:'DELETE',body:JSON.stringify({message:'delete '+p,sha:s,branch:cfg.branch})})}
 const saveData=()=>put('apps.json',b64(JSON.stringify(data,null,2)),'update apps.json');
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._);t._=setTimeout(()=>t.style.display='none',3500)}
@@ -170,7 +171,7 @@ $('#frm').onsubmit=async e=>{
     }else if($('#f_url').value.trim())o.apk=$('#f_url').value.trim();
     if(!o.apk)throw new Error('APK یا لینک آن را وارد کنید');
     const sh=[...$('#f_shots').files];
-    if(sh.length){o.screens=[];let n=1;for(const s of sh){const p=`screens/${id}-${n++}.${s.name.split('.').pop().toLowerCase()}`;await put(p,await f2b(s),'screen '+id);o.screens.push(p)}}
+    if(sh.length){o.screens=[];let n=1;for(const s of sh){btn.textContent=`آپلود تصویر ${n} از ${sh.length}…`;const p=`screens/${id}-${n++}.jpg`;await put(p,await shrink(s),'screen '+id);o.screens.push(p)}}
     if(old)data.apps[data.apps.indexOf(old)]=o;else data.apps.push(o);
     await saveData();render();reset();tab('apps');toast('منتشر شد؛ تا ۲ دقیقه دیگر در سایت دیده می‌شود')
   }catch(err){toast(err.message)}
