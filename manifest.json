@@ -1,0 +1,17 @@
+{
+  "name": "نرم‌افزارهای کاربردی هنرستان پیشرو بندر سوزا",
+  "short_name": "نرم‌افزارهای پیشرو",
+  "description": "دانلود برنامه‌های اندروید",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EEF6F5",
+  "theme_color": "#0B2E3A",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

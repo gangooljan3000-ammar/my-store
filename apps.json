@@ -1,0 +1,47 @@
+{
+  "store": { "name": "نرم‌افزارهای کاربردی هنرستان پیشرو بندر سوزا", "owner": "هنرستان پیشرو بندر سوزا", "contact": "https://t.me/your_id" },
+  "apps": [
+    {
+      "id": "prayer-suza",
+      "name": "اوقات نماز سوزا",
+      "short": "اوقات شرعی و قرآن کامل، بدون نیاز به اینترنت",
+      "description": "اوقات نماز برای سوزا (قشم) همراه با مصحف کامل قرآن. بعد از اولین بار، بدون اینترنت هم کار می‌کند.",
+      "category": "مذهبی",
+      "icon": "🕌",
+      "color": "#138A8A",
+      "version": "1.0.0",
+      "size": "4 MB",
+      "updated": "2026-11-16",
+      "apk": "apks/prayer-suza.apk",
+      "changelog": ["نسخهٔ اول"]
+    },
+    {
+      "id": "azmoon-sazi",
+      "name": "آزمون‌ساز",
+      "short": "آزمون آنلاین برای کلاس نوآوری و کارآفرینی",
+      "description": "برای هر جلسه یک آزمون، با نمایش نتیجه و داشبورد معلم.",
+      "category": "آموزشی",
+      "icon": "📝",
+      "color": "#E3A33B",
+      "version": "1.0.0",
+      "size": "3 MB",
+      "updated": "2026-11-11",
+      "apk": "apks/azmoon-sazi.apk",
+      "changelog": ["نسخهٔ اول"]
+    },
+    {
+      "id": "school-manager",
+      "name": "مدیریت مدرسه",
+      "short": "نمرات، غیبت و کارنامهٔ ماهانه",
+      "description": "ثبت نمره و غیبت و ساخت کارنامهٔ ماهانهٔ PDF.",
+      "category": "مدیریتی",
+      "icon": "🏫",
+      "color": "#0B2E3A",
+      "version": "1.0.0",
+      "size": "6 MB",
+      "updated": "2026-11-27",
+      "apk": "apks/school-manager.apk",
+      "changelog": ["نسخهٔ اول"]
+    }
+  ]
+}

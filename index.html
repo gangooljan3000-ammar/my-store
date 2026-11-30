@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نرم‌افزارهای کاربردی هنرستان پیشرو بندر سوزا</title>
+<meta name="theme-color" content="#0B2E3A">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B2E3A;--sea:#138A8A;--foam:#EEF6F5;--card:#fff;--gold:#E3A33B;--mut:#5B7680;--line:#D5E5E4;--r:18px}
+@media(prefers-color-scheme:dark){:root{--ink:#E6F2F1;--foam:#0A1D24;--card:#10303A;--mut:#8FB0B8;--line:#1E4450}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--foam);color:var(--ink);line-height:1.8;padding-bottom:env(safe-area-inset-bottom)}
+header{background:#0B2E3A;color:#fff;padding:calc(env(safe-area-inset-top) + 28px) 20px 64px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;inset:auto -10% -40px -10%;height:90px;background:var(--foam);border-radius:50% 50% 0 0/100% 100% 0 0}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:1.45rem;font-weight:800;line-height:1.4}
+header p{color:#A9D3D3;font-size:.95rem}
+.search{margin:-26px auto 0;position:relative;z-index:2;max-width:760px;padding:0 16px}
+.search input{width:100%;padding:14px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;box-shadow:0 6px 20px rgba(11,46,58,.12)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px;max-width:760px;margin:0 auto;scrollbar-width:none}
+.chip{flex:none;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.9rem;cursor:pointer}
+.chip.on{background:var(--sea);border-color:var(--sea);color:#fff}
+main{max-width:760px;margin:0 auto;padding:0 16px 40px;display:grid;gap:12px}
+.app{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;cursor:pointer}
+.ico{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:32px;flex:none;color:#fff}
+.app h2{font-size:1.05rem;font-weight:600;line-height:1.5}
+.app p{font-size:.85rem;color:var(--mut);line-height:1.6}
+.meta{font-size:.78rem;color:var(--mut)}
+.app .info{flex:1;min-width:0}
+.get{flex:none;background:var(--sea);color:#fff;border:0;border-radius:999px;padding:8px 18px;font:inherit;font-weight:600;text-decoration:none;font-size:.9rem}
+.empty{text-align:center;color:var(--mut);padding:40px 0}
+.sheet{position:fixed;inset:0;background:rgba(5,20,26,.55);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.sheet.open{display:flex}
+.panel{background:var(--card);width:100%;max-width:760px;max-height:88vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.panel{animation:none}}
+.top{display:flex;gap:16px;align-items:center}
+.top .ico{width:84px;height:84px;font-size:44px;border-radius:22px}
+.stats{display:flex;justify-content:space-around;margin:18px 0;padding:12px 0;border-block:1px solid var(--line);text-align:center;font-size:.85rem;color:var(--mut)}
+.stats b{display:block;color:var(--ink);font-size:1rem}
+.big{display:block;text-align:center;background:var(--sea);color:#fff;padding:12px;border-radius:14px;font-weight:800;text-decoration:none;margin:12px 0}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);padding:10px;border-radius:14px;font:inherit;width:100%;cursor:pointer}
+h3{font-size:.95rem;margin:16px 0 4px}
+.panel ul{padding-inline-start:20px;font-size:.9rem}
+.shots{display:flex;gap:10px;overflow-x:auto;margin-top:8px}
+.shots img{height:260px;border-radius:12px;border:1px solid var(--line)}
+.note{background:rgba(227,163,59,.15);border-radius:12px;padding:10px 12px;font-size:.82rem;margin-top:12px}
+#install{display:none;margin:0 16px 12px;max-width:728px}
+@media(min-width:792px){#install{margin-inline:auto}}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:20px}
+a:focus-visible,button:focus-visible,input:focus-visible,.app:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1 id="sname">نرم‌افزارهای کاربردی هنرستان پیشرو بندر سوزا</h1><p>برنامه‌های اندروید را امن و رایگان دانلود کنید</p></div></header>
+<div class="search"><input id="q" type="search" placeholder="جستجوی برنامه…" aria-label="جستجو"></div>
+<div class="chips" id="chips"></div>
+<button class="ghost" id="install">نصب این مجموعه روی گوشی</button>
+<main id="list"></main>
+<footer id="foot"></footer>
+<div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
+<script>
+const $ = s => document.querySelector(s);
+const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const fdate = d => { try { return new Intl.DateTimeFormat('fa-IR').format(new Date(d)); } catch { return d; } };
+let DATA = { apps: [] }, cat = 'همه';
+
+fetch('apps.json?_=' + Date.now()).then(r => r.json()).then(d => {
+  DATA = d;
+  if (d.store?.name) { $('#sname').textContent = d.store.name; document.title = d.store.name; }
+  $('#foot').textContent = d.store?.owner ? 'ساخته‌شده توسط ' + d.store.owner : '';
+  renderChips(); render();
+  const id = location.hash.slice(1); if (id) open(id);
+}).catch(() => $('#list').innerHTML = '<div class="empty">لیست برنامه‌ها بارگذاری نشد. اینترنت را بررسی کنید.</div>');
+
+function renderChips() {
+  const cats = ['همه', ...new Set(DATA.apps.map(a => a.category))];
+  $('#chips').innerHTML = cats.map(c => `<button class="chip ${c === cat ? 'on' : ''}" data-c="${c}">${c}</button>`).join('');
+}
+$('#chips').onclick = e => { const c = e.target.dataset.c; if (c) { cat = c; renderChips(); render(); } };
+$('#q').oninput = render;
+
+function render() {
+  const q = $('#q').value.trim();
+  const rows = DATA.apps.filter(a => (cat === 'همه' || a.category === cat) &&
+    (!q || (a.name + a.short + a.description).includes(q)));
+  $('#list').innerHTML = rows.length ? rows.map(a => `
+    <article class="app" tabindex="0" data-id="${a.id}">
+      <div class="ico" style="background:${a.color || '#138A8A'}">${a.icon || '📦'}</div>
+      <div class="info"><h2>${a.name}</h2><p>${a.short || ''}</p>
+        <div class="meta">${a.category} • نسخه ${fa(a.version)} • ${fa(a.size)}</div></div>
+      <a class="get" href="${a.apk}" download>دانلود</a>
+    </article>`).join('') : '<div class="empty">برنامه‌ای پیدا نشد.</div>';
+}
+$('#list').onclick = e => { if (e.target.closest('.get')) return; const el = e.target.closest('.app'); if (el) open(el.dataset.id); };
+$('#list').onkeydown = e => { if (e.key === 'Enter') e.target.click(); };
+
+function open(id) {
+  const a = DATA.apps.find(x => x.id === id); if (!a) return;
+  history.replaceState(null, '', '#' + id);
+  $('#panel').innerHTML = `
+    <div class="top"><div class="ico" style="background:${a.color || '#138A8A'}">${a.icon || '📦'}</div>
+      <div><h2>${a.name}</h2><div class="meta">${a.category}</div></div></div>
+    <div class="stats"><div><b>${fa(a.version)}</b>نسخه</div><div><b>${fa(a.size)}</b>حجم</div><div><b>${fdate(a.updated)}</b>به‌روزرسانی</div></div>
+    <a class="big" href="${a.apk}" download>دانلود APK</a>
+    <p>${a.description || ''}</p>
+    ${a.screens?.length ? `<div class="shots">${a.screens.map(s => `<img src="${s}" alt="تصویر برنامه" loading="lazy">`).join('')}</div>` : ''}
+    ${a.changelog?.length ? `<h3>تغییرات این نسخه</h3><ul>${a.changelog.map(c => `<li>${c}</li>`).join('')}</ul>` : ''}
+    <div class="note">اگر اندروید هنگام نصب هشدار داد، گزینهٔ «اجازهٔ نصب از این منبع» را فعال کنید.</div>
+    <h3></h3><button class="ghost" id="share">اشتراک‌گذاری لینک برنامه</button>`;
+  $('#sheet').classList.add('open');
+  $('#share').onclick = async () => {
+    const url = location.origin + location.pathname + '#' + id;
+    if (navigator.share) navigator.share({ title: a.name, text: a.short, url }).catch(() => {});
+    else { await navigator.clipboard?.writeText(url); $('#share').textContent = 'لینک کپی شد'; }
+  };
+}
+const close = () => { $('#sheet').classList.remove('open'); history.replaceState(null, '', location.pathname); };
+$('#sheet').onclick = e => { if (e.target.id === 'sheet') close(); };
+addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+let dp; addEventListener('beforeinstallprompt', e => { e.preventDefault(); dp = e; $('#install').style.display = 'block'; });
+$('#install').onclick = async () => { dp.prompt(); await dp.userChoice; $('#install').style.display = 'none'; };
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
