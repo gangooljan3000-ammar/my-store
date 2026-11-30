@@ -1,5 +1,10 @@
 {
-  "store": { "name": "نرم‌افزارهای کاربردی هنرستان پیشرو بندر سوزا", "owner": "هنرستان پیشرو بندر سوزا", "contact": "https://t.me/your_id", "counterUrl": "" },
+  "store": {
+    "name": "نرم‌افزارهای کاربردی هنرستان پیشرو بندر سوزا",
+    "owner": "هنرستان پیشرو بندر سوزا",
+    "contact": "https://t.me/your_id",
+    "counterUrl": "https://script.google.com/macros/s/AKfycbwuu2f3hRjUPWlcebyV1NtNY2AnA0HYGeT8TmWiGnSz4RAw19IIUL5MNzyrEY58_oZ2/exec"
+  },
   "apps": [
     {
       "id": "prayer-suza",
@@ -13,7 +18,9 @@
       "size": "4 MB",
       "updated": "2026-11-16",
       "apk": "apks/prayer-suza.apk",
-      "changelog": ["نسخهٔ اول"]
+      "changelog": [
+        "نسخهٔ اول"
+      ]
     },
     {
       "id": "azmoon-sazi",
@@ -27,7 +34,9 @@
       "size": "3 MB",
       "updated": "2026-11-11",
       "apk": "apks/azmoon-sazi.apk",
-      "changelog": ["نسخهٔ اول"]
+      "changelog": [
+        "نسخهٔ اول"
+      ]
     },
     {
       "id": "school-manager",
@@ -41,7 +50,9 @@
       "size": "6 MB",
       "updated": "2026-11-27",
       "apk": "apks/school-manager.apk",
-      "changelog": ["نسخهٔ اول"]
+      "changelog": [
+        "نسخهٔ اول"
+      ]
     }
   ]
 }
