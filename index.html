@@ -67,13 +67,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,.app:focus-visible{outl
 const $ = s => document.querySelector(s);
 const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
 const fdate = d => { try { return new Intl.DateTimeFormat('fa-IR').format(new Date(d)); } catch { return d; } };
-let DATA = { apps: [] }, cat = 'همه';
+let DATA = { apps: [] }, cat = 'همه', COUNTS = {};
 
 fetch('apps.json?_=' + Date.now()).then(r => r.json()).then(d => {
   DATA = d;
   if (d.store?.name) { $('#sname').textContent = d.store.name; document.title = d.store.name; }
-  $('#foot').textContent = d.store?.owner ? 'ساخته‌شده توسط ' + d.store.owner : '';
+  $('#foot').innerHTML = (d.store?.owner ? 'ساخته‌شده توسط ' + d.store.owner : '') + ' • <a href="admin.html" style="color:inherit">ورود مدیر</a>';
   renderChips(); render();
+  if (d.store?.counterUrl) fetch(d.store.counterUrl).then(r => r.json()).then(c => { COUNTS = c; render(); }).catch(() => {});
   const id = location.hash.slice(1); if (id) open(id);
 }).catch(() => $('#list').innerHTML = '<div class="empty">لیست برنامه‌ها بارگذاری نشد. اینترنت را بررسی کنید.</div>');
 
@@ -92,8 +93,8 @@ function render() {
     <article class="app" tabindex="0" data-id="${a.id}">
       <div class="ico" style="background:${a.color || '#138A8A'}">${a.icon || '📦'}</div>
       <div class="info"><h2>${a.name}</h2><p>${a.short || ''}</p>
-        <div class="meta">${a.category} • نسخه ${fa(a.version)} • ${fa(a.size)}</div></div>
-      <a class="get" href="${a.apk}" download>دانلود</a>
+        <div class="meta">${a.category} • نسخه ${fa(a.version)} • ${fa(a.size)}${COUNTS[a.id] != null ? ' • ' + fa(COUNTS[a.id]) + ' دانلود' : ''}</div></div>
+      <a class="get" data-hit="${a.id}" href="${a.apk}" download>دانلود</a>
     </article>`).join('') : '<div class="empty">برنامه‌ای پیدا نشد.</div>';
 }
 $('#list').onclick = e => { if (e.target.closest('.get')) return; const el = e.target.closest('.app'); if (el) open(el.dataset.id); };
@@ -105,8 +106,8 @@ function open(id) {
   $('#panel').innerHTML = `
     <div class="top"><div class="ico" style="background:${a.color || '#138A8A'}">${a.icon || '📦'}</div>
       <div><h2>${a.name}</h2><div class="meta">${a.category}</div></div></div>
-    <div class="stats"><div><b>${fa(a.version)}</b>نسخه</div><div><b>${fa(a.size)}</b>حجم</div><div><b>${fdate(a.updated)}</b>به‌روزرسانی</div></div>
-    <a class="big" href="${a.apk}" download>دانلود APK</a>
+    <div class="stats"><div><b>${fa(a.version)}</b>نسخه</div><div><b>${fa(a.size)}</b>حجم</div><div><b>${fdate(a.updated)}</b>به‌روزرسانی</div>${DATA.store?.counterUrl ? `<div><b>${fa(COUNTS[a.id] || 0)}</b>دانلود</div>` : ''}</div>
+    <a class="big" data-hit="${a.id}" href="${a.apk}" download>دانلود APK</a>
     <p>${a.description || ''}</p>
     ${a.screens?.length ? `<div class="shots">${a.screens.map(s => `<img src="${s}" alt="تصویر برنامه" loading="lazy">`).join('')}</div>` : ''}
     ${a.changelog?.length ? `<h3>تغییرات این نسخه</h3><ul>${a.changelog.map(c => `<li>${c}</li>`).join('')}</ul>` : ''}
@@ -122,6 +123,15 @@ function open(id) {
 const close = () => { $('#sheet').classList.remove('open'); history.replaceState(null, '', location.pathname); };
 $('#sheet').onclick = e => { if (e.target.id === 'sheet') close(); };
 addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+// شمارش دانلود: هر دستگاه برای هر نسخه فقط یک بار
+document.addEventListener('click', e => {
+  const l = e.target.closest('a[data-hit]'); const u = DATA.store?.counterUrl; if (!l || !u) return;
+  const id = l.dataset.hit, app = DATA.apps.find(x => x.id === id), k = 'dl:' + id + ':' + (app?.version || '');
+  try { if (localStorage.getItem(k)) return; localStorage.setItem(k, '1'); } catch {}
+  fetch(u + (u.includes('?') ? '&' : '?') + 'hit=' + encodeURIComponent(id), { mode: 'no-cors', keepalive: true }).catch(() => {});
+  COUNTS[id] = (COUNTS[id] || 0) + 1; render();
+});
 
 let dp; addEventListener('beforeinstallprompt', e => { e.preventDefault(); dp = e; $('#install').style.display = 'block'; });
 $('#install').onclick = async () => { dp.prompt(); await dp.userChoice; $('#install').style.display = 'none'; };

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>پنل مدیریت | هنرستان پیشرو بندر سوزا</title>
+<meta name="theme-color" content="#0B2E3A">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B2E3A;--sea:#138A8A;--foam:#EEF6F5;--card:#fff;--gold:#E3A33B;--mut:#5B7680;--line:#D5E5E4;--red:#C0392B}
+@media(prefers-color-scheme:dark){:root{--ink:#E6F2F1;--foam:#0A1D24;--card:#10303A;--mut:#8FB0B8;--line:#1E4450}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--foam);color:var(--ink);line-height:1.8}
+header{background:#0B2E3A;color:#fff;padding:calc(env(safe-area-inset-top) + 16px) 16px 0}
+.wrap{max-width:760px;margin:0 auto}
+header h1{font-size:1.15rem;font-weight:800}
+nav{display:flex;gap:4px;margin-top:10px}
+nav button{flex:1;background:none;border:0;color:#A9D3D3;font:inherit;padding:10px 4px;border-bottom:3px solid transparent;cursor:pointer}
+nav button.on{color:#fff;border-color:var(--gold);font-weight:600}
+main{max-width:760px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 4px}
+input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--foam);color:var(--ink);font:inherit}
+input[type=color]{padding:2px;height:44px}
+input[type=file]{padding:8px}
+textarea{min-height:90px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+small{color:var(--mut);font-size:.78rem;display:block}
+.btn{background:var(--sea);color:#fff;border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer}
+.btn.gh{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn.rd{background:none;color:var(--red);border:1px solid var(--red)}
+.btn:disabled{opacity:.5}
+.item{display:flex;gap:12px;align-items:center}
+.ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;color:#fff;flex:none}
+.item .i{flex:1;min-width:0}.item b{display:block}.item small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acts{display:flex;gap:6px}.acts .btn{padding:6px 12px;font-size:.82rem}
+.hide{display:none}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));inset-inline:16px;max-width:420px;margin:auto;background:#0B2E3A;color:#fff;padding:12px 16px;border-radius:14px;text-align:center;display:none;z-index:9}
+.guide ol,.guide ul{padding-inline-start:22px}.guide li{margin:4px 0}.guide h3{margin:16px 0 4px;font-size:1rem}
+.warn{background:rgba(227,163,59,.18);border-radius:12px;padding:10px 12px;font-size:.85rem;margin-top:10px}
+a{color:var(--sea)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>پنل مدیریت — نرم‌افزارهای کاربردی هنرستان پیشرو بندر سوزا</h1>
+<nav id="nav"><button data-t="apps" class="on">برنامه‌ها</button><button data-t="form">افزودن</button><button data-t="set">تنظیمات</button><button data-t="guide">راهنما</button></nav></div></header>
+<main>
+<section id="t-apps"><div id="list"></div></section>
+
+<section id="t-form" class="hide"><form class="card" id="frm">
+<h2 id="ftitle" style="font-size:1.05rem">افزودن برنامهٔ جدید</h2>
+<label>نام برنامه *</label><input id="f_name" required>
+<label>شناسه (انگلیسی، بدون فاصله) *</label><input id="f_id" pattern="[a-z0-9\-]+" placeholder="مثلاً prayer-suza"><small>در لینک مستقیم و نام فایل استفاده می‌شود. بعد از ساخت قابل تغییر نیست.</small>
+<label>توضیح کوتاه</label><input id="f_short" maxlength="80">
+<label>توضیحات کامل</label><textarea id="f_desc"></textarea>
+<div class="row"><div><label>دسته‌بندی</label><input id="f_cat" list="cats" placeholder="آموزشی"><datalist id="cats"></datalist></div>
+<div><label>نسخه</label><input id="f_ver" value="1.0.0" dir="ltr"></div></div>
+<div class="row"><div><label>آیکون (ایموجی)</label><input id="f_icon" value="📦" maxlength="4"></div>
+<div><label>رنگ آیکون</label><input id="f_color" type="color" value="#138A8A"></div></div>
+<label>فایل APK</label><input id="f_apk" type="file" accept=".apk"><small>تا حدود ۵۰ مگابایت مستقیم آپلود می‌شود. فایل بزرگ‌تر را در Releases بگذارید و لینکش را پایین بنویسید.</small>
+<label>یا لینک مستقیم APK</label><input id="f_url" dir="ltr" placeholder="https://github.com/…/releases/download/…apk">
+<label>حجم (اگر فایل آپلود نمی‌کنید)</label><input id="f_size" placeholder="4 MB" dir="ltr">
+<label>تغییرات این نسخه (هر خط یک مورد)</label><textarea id="f_log"></textarea>
+<label>تصاویر برنامه (اختیاری)</label><input id="f_shots" type="file" accept="image/*" multiple>
+<div style="display:flex;gap:8px;margin-top:16px"><button class="btn" id="save">ذخیره و انتشار</button><button type="button" class="btn gh" id="cancel">انصراف</button></div>
+</form></section>
+
+<section id="t-set" class="hide">
+<div class="card"><h2 style="font-size:1.05rem">اتصال به GitHub</h2>
+<label>نام کاربری GitHub</label><input id="c_owner" dir="ltr">
+<label>نام مخزن (Repository)</label><input id="c_repo" dir="ltr">
+<label>شاخه</label><input id="c_branch" dir="ltr" value="main">
+<label>توکن دسترسی</label><input id="c_token" type="password" dir="ltr" autocomplete="off">
+<div class="warn">توکن فقط در همین مرورگر ذخیره می‌شود و به جای دیگری نمی‌رود. آن را به کسی ندهید و فقط روی دستگاه شخصی وارد کنید.</div>
+<div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="connect">اتصال</button><button class="btn rd" id="logout">خروج و پاک‌کردن توکن</button></div></div>
+<div class="card"><h2 style="font-size:1.05rem">اطلاعات سایت</h2>
+<label>عنوان سایت</label><input id="s_name"><label>نام سازنده (پایین صفحه)</label><input id="s_owner"><label>لینک ارتباط (تلگرام/ایتا)</label><input id="s_contact" dir="ltr">
+<label>لینک شمارندهٔ دانلود (Apps Script)</label><input id="s_counter" dir="ltr" placeholder="https://script.google.com/macros/s/…/exec"><small>اگر خالی بماند، شمارنده نمایش داده نمی‌شود. راهنما در تب «راهنما».</small>
+<div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="saveStore">ذخیره</button><button class="btn gh" id="export">دانلود نسخهٔ پشتیبان apps.json</button></div></div>
+</section>
+
+<section id="t-guide" class="hide"><div class="card guide">
+<h2 style="font-size:1.05rem">راهنمای مدیر</h2>
+<h3>۱) ساخت توکن (فقط یک بار)</h3>
+<ol><li>در GitHub وارد Settings شوید، سپس Developer settings و بعد Personal access tokens و گزینهٔ Fine-grained tokens.</li>
+<li>Generate new token را بزنید و نامی بگذارید. Expiration را مثلاً ۹۰ روز بگذارید.</li>
+<li>در Repository access گزینهٔ Only select repositories را بزنید و فقط مخزن همین فروشگاه را انتخاب کنید.</li>
+<li>در بخش Repository permissions روی «Add permissions» بزنید، Contents را جستجو و تیک بزنید، دوباره «Add permissions» را بزنید و در لیست، Access آن را روی Read and write بگذارید.</li>
+<li>توکن را کپی کنید و در بخش «تنظیمات» همین پنل وارد کنید.</li></ol>
+<h3>۲) افزودن برنامه</h3>
+<ol><li>به تب «افزودن» بروید و اطلاعات را پر کنید.</li><li>APK را انتخاب کنید یا لینک مستقیمش را بنویسید.</li><li>«ذخیره و انتشار» را بزنید. سایت ۱ تا ۲ دقیقه بعد به‌روز می‌شود.</li></ol>
+<h3>۳) ویرایش یا حذف</h3>
+<ul><li>در تب «برنامه‌ها» روی «ویرایش» بزنید. برای نسخهٔ جدید، فقط APK تازه را انتخاب و شمارهٔ نسخه و تغییرات را بنویسید.</li><li>«حذف» برنامه را از لیست و فایل‌هایش را از مخزن پاک می‌کند. در تاریخچهٔ GitHub می‌توان برگرداند.</li></ul>
+<h3>شمارندهٔ دانلود</h3><ol><li>یک Google Sheet خالی بسازید ← Extensions ← Apps Script.</li><li>کد فایل <span dir="ltr">counter/counter.gs</span> را جایگزین کنید.</li><li>Deploy ← New deployment ← نوع Web app ← Execute as: Me ← Who has access: Anyone ← Deploy و مجوزها را تأیید کنید.</li><li>لینک پایان‌یافته با <span dir="ltr">/exec</span> را در «تنظیمات ← لینک شمارندهٔ دانلود» بگذارید و ذخیره کنید.</li></ol><h3>نکته‌ها</h3>
+<ul><li>هر فایل داخل مخزن حداکثر ۱۰۰ مگابایت است. برای فایل بزرگ‌تر از بخش Releases استفاده کنید.</li><li>شناسهٔ برنامه، لینک مستقیم آن است: <span dir="ltr">…/#شناسه</span></li><li>اگر تغییر را در سایت ندیدید، صفحه را یک بار تازه‌سازی کنید.</li><li>اگر توکن گم یا لو رفت، آن را در GitHub حذف (Revoke) کنید و توکن تازه بسازید.</li></ul>
+</div></section>
+</main>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+let COUNTS={};
+let cfg=JSON.parse(localStorage.getItem('adm')||'{}'),data={store:{},apps:[]},editing=null;
+const b64=s=>btoa(unescape(encodeURIComponent(s))),unb64=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
+const f2b=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
+const api=(p,o={})=>fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${p}`+(o.method?'':`?ref=${cfg.branch}&_=${Date.now()}`),{...o,headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json'}});
+async function sha(p){const r=await api(p);return r.ok?(await r.json()).sha:null}
+async function put(p,content,msg){const s=await sha(p);const r=await api(p,{method:'PUT',body:JSON.stringify({message:msg,content,branch:cfg.branch,...(s&&{sha:s})})});if(!r.ok)throw new Error((await r.json()).message);}
+async function del(p){const s=await sha(p);if(s)await api(p,{method:'DELETE',body:JSON.stringify({message:'delete '+p,sha:s,branch:cfg.branch})})}
+const saveData=()=>put('apps.json',b64(JSON.stringify(data,null,2)),'update apps.json');
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._);t._=setTimeout(()=>t.style.display='none',3500)}
+function tab(n){document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hide',s.id!=='t-'+n));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===n));if(n==='form'&&!editing)reset()}
+$('#nav').onclick=e=>e.target.dataset.t&&tab(e.target.dataset.t);
+
+async function connect(){
+  const r=await api('apps.json');
+  if(r.status===401||r.status===403)throw new Error('توکن نامعتبر است یا دسترسی Contents ندارد');
+  if(r.status===404){const x=await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}`,{headers:{Authorization:'Bearer '+cfg.token}});if(!x.ok)throw new Error('مخزن پیدا نشد؛ نام کاربری و مخزن را بررسی کنید');data={store:{},apps:[]}}
+  else data=JSON.parse(unb64((await r.json()).content));
+  data.apps=data.apps||[];data.store=data.store||{};
+  render();fillStore();loadCounts();toast('متصل شد');tab('apps');
+}
+$('#connect').onclick=async()=>{
+  cfg={owner:$('#c_owner').value.trim(),repo:$('#c_repo').value.trim(),branch:$('#c_branch').value.trim()||'main',token:$('#c_token').value.trim()};
+  try{await connect();localStorage.setItem('adm',JSON.stringify(cfg))}catch(e){toast(e.message)}
+};
+$('#logout').onclick=()=>{localStorage.removeItem('adm');cfg={};data={store:{},apps:[]};$('#c_token').value='';render();toast('خارج شدید')};
+function loadCounts(){const u=data.store.counterUrl;if(u)fetch(u).then(r=>r.json()).then(c=>{COUNTS=c;render()}).catch(()=>{})}
+function fillStore(){$('#s_name').value=data.store.name||'';$('#s_owner').value=data.store.owner||'';$('#s_contact').value=data.store.contact||'';$('#s_counter').value=data.store.counterUrl||''}
+$('#saveStore').onclick=async()=>{if(!cfg.token)return toast('اول متصل شوید');data.store={name:$('#s_name').value,owner:$('#s_owner').value,contact:$('#s_contact').value,counterUrl:$('#s_counter').value.trim()};try{await saveData();toast('ذخیره شد');loadCounts()}catch(e){toast(e.message)}};
+$('#export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='apps.json';a.click()};
+
+function render(){
+  $('#cats').innerHTML=[...new Set(data.apps.map(a=>a.category))].map(c=>`<option value="${c}">`).join('');
+  $('#list').innerHTML=!cfg.token?'<div class="card">اول در تب «تنظیمات» به GitHub متصل شوید. راهنما در تب آخر است.</div>':
+   (data.apps.length?data.apps.map(a=>`<div class="card item"><div class="ico" style="background:${a.color}">${a.icon}</div><div class="i"><b>${a.name}</b><small>${a.category||''} • ${a.version} • ${a.size||''}${COUNTS[a.id]!=null?' • '+COUNTS[a.id]+' دانلود':''}</small></div><div class="acts"><button class="btn gh" data-e="${a.id}">ویرایش</button><button class="btn rd" data-d="${a.id}">حذف</button></div></div>`).join(''):'<div class="card">هنوز برنامه‌ای ثبت نشده. از تب «افزودن» شروع کنید.</div>');
+}
+$('#list').onclick=async e=>{
+  const id=e.target.dataset.e||e.target.dataset.d;if(!id)return;const a=data.apps.find(x=>x.id===id);
+  if(e.target.dataset.e){edit(a);return}
+  if(!confirm(`برنامهٔ «${a.name}» حذف شود؟`))return;
+  try{
+    if(a.apk?.startsWith('apks/'))await del(a.apk);
+    for(const s of a.screens||[])if(s.startsWith('screens/'))await del(s);
+    data.apps=data.apps.filter(x=>x.id!==id);await saveData();render();toast('حذف شد')
+  }catch(e){toast(e.message)}
+};
+function reset(){editing=null;$('#frm').reset();$('#f_id').disabled=false;$('#ftitle').textContent='افزودن برنامهٔ جدید';$('#f_color').value='#138A8A'}
+function edit(a){editing=a.id;tab('form');$('#ftitle').textContent='ویرایش: '+a.name;
+  $('#f_name').value=a.name;$('#f_id').value=a.id;$('#f_id').disabled=true;$('#f_short').value=a.short||'';$('#f_desc').value=a.description||'';
+  $('#f_cat').value=a.category||'';$('#f_ver').value=a.version||'';$('#f_icon').value=a.icon||'📦';$('#f_color').value=a.color||'#138A8A';
+  $('#f_url').value=a.apk?.startsWith('http')?a.apk:'';$('#f_size').value=a.size||'';$('#f_log').value=(a.changelog||[]).join('\n')}
+$('#cancel').onclick=()=>{reset();tab('apps')};
+
+$('#frm').onsubmit=async e=>{
+  e.preventDefault();if(!cfg.token)return toast('اول در تنظیمات متصل شوید');
+  const old=editing?data.apps.find(x=>x.id===editing):null;
+  const id=editing||$('#f_id').value.trim()||'app-'+Date.now().toString(36);
+  if(!editing&&data.apps.some(x=>x.id===id))return toast('این شناسه قبلاً استفاده شده');
+  const btn=$('#save');btn.disabled=true;btn.textContent='در حال انتشار…';
+  try{
+    const o={id,name:$('#f_name').value.trim(),short:$('#f_short').value.trim(),description:$('#f_desc').value.trim(),category:$('#f_cat').value.trim()||'عمومی',
+      icon:$('#f_icon').value||'📦',color:$('#f_color').value,version:$('#f_ver').value.trim(),size:$('#f_size').value.trim()||old?.size||'',
+      updated:new Date().toISOString().slice(0,10),apk:old?.apk||'',changelog:$('#f_log').value.split('\n').map(x=>x.trim()).filter(Boolean),screens:old?.screens||[]};
+    const f=$('#f_apk').files[0];
+    if(f){
+      if(f.size>70*1048576&&!confirm('فایل بزرگ است و ممکن است آپلود شکست بخورد. ادامه می‌دهید؟'))throw new Error('لغو شد');
+      o.size=(f.size/1048576).toFixed(1)+' MB';o.apk=`apks/${id}.apk`;await put(o.apk,await f2b(f),`apk ${id} ${o.version}`);
+    }else if($('#f_url').value.trim())o.apk=$('#f_url').value.trim();
+    if(!o.apk)throw new Error('APK یا لینک آن را وارد کنید');
+    const sh=[...$('#f_shots').files];
+    if(sh.length){o.screens=[];let n=1;for(const s of sh){const p=`screens/${id}-${n++}.${s.name.split('.').pop().toLowerCase()}`;await put(p,await f2b(s),'screen '+id);o.screens.push(p)}}
+    if(old)data.apps[data.apps.indexOf(old)]=o;else data.apps.push(o);
+    await saveData();render();reset();tab('apps');toast('منتشر شد؛ تا ۲ دقیقه دیگر در سایت دیده می‌شود')
+  }catch(err){toast(err.message)}
+  btn.disabled=false;btn.textContent='ذخیره و انتشار';
+};
+if(cfg.token){$('#c_owner').value=cfg.owner;$('#c_repo').value=cfg.repo;$('#c_branch').value=cfg.branch;$('#c_token').value=cfg.token;connect().catch(e=>{toast(e.message);tab('set')})}
+else{render();tab('set')}
+</script>
+</body>
+</html>

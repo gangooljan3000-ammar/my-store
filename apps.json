@@ -1,5 +1,5 @@
 {
-  "store": { "name": "نرم‌افزارهای کاربردی هنرستان پیشرو بندر سوزا", "owner": "هنرستان پیشرو بندر سوزا", "contact": "https://t.me/your_id" },
+  "store": { "name": "نرم‌افزارهای کاربردی هنرستان پیشرو بندر سوزا", "owner": "هنرستان پیشرو بندر سوزا", "contact": "https://t.me/your_id", "counterUrl": "" },
   "apps": [
     {
       "id": "prayer-suza",
