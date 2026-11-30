@@ -107,7 +107,7 @@ function shrink(f,max=640){return new Promise((ok,no)=>{const i=new Image();i.on
 const f2b=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
 const api=(p,o={})=>fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${p}`+(o.method?'':`?ref=${cfg.branch}&_=${Date.now()}`),{...o,headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json'}});
 async function sha(p){const r=await api(p);return r.ok?(await r.json()).sha:null}
-async function put(p,content,msg){const s=await sha(p);const r=await api(p,{method:'PUT',body:JSON.stringify({message:msg,content,branch:cfg.branch,...(s&&{sha:s})})});if(!r.ok){const m=(await r.json()).message;throw new Error(m==='Bad credentials'?'GitHub توکن را رد کرد (منقضی یا باطل شده). در «تنظیمات» توکن تازه بسازید و دوباره وارد کنید.':m)}}
+async function put(p,content,msg){const s=await sha(p);const r=await api(p,{method:'PUT',body:JSON.stringify({message:msg,content,branch:cfg.branch,...(s&&{sha:s})})});if(!r.ok){const m=(await r.json()).message;throw new Error((m==='Bad credentials'?'GitHub توکن را رد کرد':m)+` [کد ${r.status} روی ${p}]`)}}
 async function del(p){const s=await sha(p);if(s)await api(p,{method:'DELETE',body:JSON.stringify({message:'delete '+p,sha:s,branch:cfg.branch})})}
 const saveData=()=>put('apps.json',b64(JSON.stringify(data,null,2)),'update apps.json');
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._);t._=setTimeout(()=>t.style.display='none',7000)}
