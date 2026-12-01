@@ -7,22 +7,6 @@
   },
   "apps": [
     {
-      "id": "azmoon-sazi",
-      "name": "آزمون‌ساز",
-      "short": "آزمون آنلاین برای کلاس نوآوری و کارآفرینی",
-      "description": "برای هر جلسه یک آزمون، با نمایش نتیجه و داشبورد معلم.",
-      "category": "آموزشی",
-      "icon": "📝",
-      "color": "#E3A33B",
-      "version": "1.0.0",
-      "size": "3 MB",
-      "updated": "2026-11-11",
-      "apk": "apks/azmoon-sazi.apk",
-      "changelog": [
-        "نسخهٔ اول"
-      ]
-    },
-    {
       "id": "suzaparent",
       "name": "پنل والدین",
       "short": "نرم افزار تعاملی والدین و مدرسه",
