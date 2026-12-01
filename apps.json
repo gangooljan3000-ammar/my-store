@@ -20,6 +20,21 @@
       "apk": "apks/valedain.apk",
       "changelog": [],
       "screens": []
+    },
+    {
+      "id": "myprayer",
+      "name": "اوقات نماز",
+      "short": "نرم افزار جامع قرآن کریم و اوقات شرعی",
+      "description": "امکانات برنامه\nاوقات نماز\nمصحف کامل قرآن کریم بدون نیاز به اینترنت\nرادیو قرآن قاریان مشهور جهان اسلام\nقبله نما\nتقویم \nهواشناسی\nجزر و مد برای مناطق ساحلی\nاذکار روزانه همراه با تسبیح هوشمند\nوضعیت ماه",
+      "category": "عمومی",
+      "icon": "📦",
+      "color": "#138a8a",
+      "version": "1.0.0",
+      "size": "199MB",
+      "updated": "2026-12-01",
+      "apk": "https://github.com/gangooljan3000-ammar/my-store/releases/download/myprayer/namaz.apk",
+      "changelog": [],
+      "screens": []
     }
   ]
 }
