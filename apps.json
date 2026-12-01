@@ -23,22 +23,6 @@
       ]
     },
     {
-      "id": "school-manager",
-      "name": "مدیریت مدرسه",
-      "short": "نمرات، غیبت و کارنامهٔ ماهانه",
-      "description": "ثبت نمره و غیبت و ساخت کارنامهٔ ماهانهٔ PDF.",
-      "category": "مدیریتی",
-      "icon": "🏫",
-      "color": "#0B2E3A",
-      "version": "1.0.0",
-      "size": "6 MB",
-      "updated": "2026-11-27",
-      "apk": "apks/school-manager.apk",
-      "changelog": [
-        "نسخهٔ اول"
-      ]
-    },
-    {
       "id": "suzaparent",
       "name": "پنل والدین",
       "short": "نرم افزار تعاملی والدین و مدرسه",
