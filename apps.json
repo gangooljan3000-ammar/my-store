@@ -35,6 +35,21 @@
       "apk": "https://github.com/gangooljan3000-ammar/my-store/releases/download/myprayer/namaz.apk",
       "changelog": [],
       "screens": []
+    },
+    {
+      "id": "classonline",
+      "name": "کلاس آنلاین",
+      "short": "نرم افزار تعاملی  آموزشی و آزمون",
+      "description": "انجام آزمون\nانجام فعالیت\nمشاهده نمرات\nارسال و دریافت پیام",
+      "category": "عمومی",
+      "icon": "📦",
+      "color": "#138a8a",
+      "version": "1.0.0",
+      "size": "6.24MB",
+      "updated": "2026-12-01",
+      "apk": "apks/classonline",
+      "changelog": [],
+      "screens": []
     }
   ]
 }
